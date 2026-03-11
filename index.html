@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillSwap | Exchange Knowledge</title>
+    <style>
+        :root { --primary: #6366f1; --bg: #f8fafc; --text: #1e293b; }
+        body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 20px; }
+        header { text-align: center; margin-bottom: 40px; }
+        
+        /* Filter Buttons */
+        .filters { display: flex; justify-content: center; gap: 10px; margin-bottom: 30px; flex-wrap: wrap; }
+        .filter-btn { padding: 8px 16px; border: none; background: white; border-radius: 20px; cursor: pointer; 
+                      box-shadow: 0 2px 4px rgba(0,0,0,0.1); transition: 0.3s; font-weight: 600; }
+        .filter-btn.active { background: var(--primary); color: white; }
+
+        /* Grid Layout */
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; max-width: 1200px; margin: 0 auto; }
+        
+        /* Skill Card */
+        .card { background: white; padding: 20px; border-radius: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); transition: 0.3s; }
+        .card:hover { transform: translateY(-5px); }
+        .card h3 { margin-top: 0; color: var(--primary); }
+        .tag { display: inline-block; padding: 4px 10px; border-radius: 5px; font-size: 0.8rem; margin-top: 5px; }
+        .tag-teach { background: #dcfce7; color: #166534; }
+        .tag-learn { background: #fee2e2; color: #991b1b; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🔄 SkillSwap</h1>
+    <p>Teach a skill, learn a skill. Completely free.</p>
+</header>
+
+<div class="filters">
+    <button class="filter-btn active" onclick="filterSkills('all')">All</button>
+    <button class="filter-btn" onclick="filterSkills('Coding')">Coding</button>
+    <button class="filter-btn" onclick="filterSkills('Music')">Music</button>
+    <button class="filter-btn" onclick="filterSkills('Design')">Design</button>
+</div>
+
+<div class="grid" id="userGrid">
+    <div class="card" data-category="Coding">
+        <h3>Alex Rivera</h3>
+        <p><span class="tag tag-teach">Teaches:</span> Python & JavaScript</p>
+        <p><span class="tag tag-learn">Wants:</span> Guitar Lessons</p>
+        <button style="width:100%; padding:10px; background:#6366f1; color:white; border:none; border-radius:8px; cursor:pointer;">Message Alex</button>
+    </div>
+
+    <div class="card" data-category="Music">
+        <h3>Sarah Chen</h3>
+        <p><span class="tag tag-teach">Teaches:</span> Piano & Theory</p>
+        <p><span class="tag tag-learn">Wants:</span> Web Design</p>
+        <button style="width:100%; padding:10px; background:#6366f1; color:white; border:none; border-radius:8px; cursor:pointer;">Message Sarah</button>
+    </div>
+
+    <div class="card" data-category="Design">
+        <h3>Jordan Lee</h3>
+        <p><span class="tag tag-teach">Teaches:</span> UI/UX Design</p>
+        <p><span class="tag tag-learn">Wants:</span> Data Science</p>
+        <button style="width:100%; padding:10px; background:#6366f1; color:white; border:none; border-radius:8px; cursor:pointer;">Message Jordan</button>
+    </div>
+</div>
+
+<script>
+    function filterSkills(category) {
+        // Update Buttons
+        const btns = document.querySelectorAll('.filter-btn');
+        btns.forEach(btn => btn.classList.remove('active'));
+        event.target.classList.add('active');
+
+        // Filter Cards
+        const cards = document.querySelectorAll('.card');
+        cards.forEach(card => {
+            if (category === 'all' || card.getAttribute('data-category') === category) {
+                card.style.display = 'block';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+    }
+</script>
+
+</body>
+</html>
